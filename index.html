@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="welcome-screen" id="welcome-screen">
+        <div class="welcome-content">
+            <h1 class="welcome-title">Tic Tac Toe</h1>
+            <div class="player-names">
+                <div class="name-input-group">
+                    <label for="player-x-name">Player1️⃣ Name:</label>
+                    <input type="text" id="player-x-name" placeholder="Player 1" maxlength="20">
+                    <div class="symbol-select-group player-symbol-select">
+                        <label>Choose Symbol:</label>
+                        <div class="symbol-options">
+                            <label class="symbol-option">
+                                <input type="radio" name="player1-symbol" value="X" checked>
+                                <span>X</span>
+                            </label>
+                            <label class="symbol-option">
+                                <input type="radio" name="player1-symbol" value="O">
+                                <span>O</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="name-input-group" id="player-o-group">
+                    <label for="player-o-name">Player2️⃣ Name:</label>
+                    <input type="text" id="player-o-name" placeholder="Player 2" maxlength="20">
+                    <div class="symbol-select-group player-symbol-select">
+                        <label>Choose Symbol:</label>
+                        <div class="symbol-options">
+                            <label class="symbol-option">
+                                <input type="radio" name="player2-symbol" value="X">
+                                <span>X</span>
+                            </label>
+                            <label class="symbol-option">
+                                <input type="radio" name="player2-symbol" value="O" checked>
+                                <span>O</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="button-group">
+                <button class="play-btn" id="play-btn">Player v/s Player</button>
+                <div class="ai-section">
+                    <button class="play-btn ai-btn" id="ai-btn">Player v/s 🤖</button>
+                    <div class="name-input-group ai-name-input" id="ai-player-name-group">
+                        <label for="ai-player-name">Your Name:</label>
+                        <input type="text" id="ai-player-name" placeholder="Your Name" maxlength="20">
+                    </div>
+                    <div class="symbol-select-group" id="ai-symbol-select">
+                        <label>Choose Your Symbol:</label>
+                        <div class="symbol-options">
+                            <label class="symbol-option">
+                                <input type="radio" name="ai-symbol" value="X" checked>
+                                <span>X</span>
+                            </label>
+                            <label class="symbol-option">
+                                <input type="radio" name="ai-symbol" value="O">
+                                <span>O</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="game-container" style="display: none;">
+        <div class="header-section">
+            <h1>Tic Tac Toe</h1>
+            <button class="back-btn" id="back-btn">← Back</button>
+        </div>
+        <div class="scoreboard">
+            <div class="score-item">
+                <div class="player-label">Player X</div>
+                <div class="player-name" id="player-x-display">Player X</div>
+                <div class="win-count">Wins: <span id="player-x-wins">0</span></div>
+            </div>
+            <div class="score-item">
+                <div class="player-label">Player O</div>
+                <div class="player-name" id="player-o-display">Player O</div>
+                <div class="win-count">Wins: <span id="player-o-wins">0</span></div>
+            </div>
+        </div>
+        <div class="game-info">
+            <p class="current-player">Current Player: <span id="current-player">X</span></p>
+            <p class="game-status" id="game-status"></p>
+        </div>
+        <div class="board-container">
+            <div class="board" id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            <button class="reset-btn" id="reset-btn">Reset Game</button>
+        </div>
+        
+        <div class="modal-overlay" id="modal-overlay">
+            <div class="modal-box">
+                <h2 class="modal-title">Leave current game?</h2>
+                <p class="modal-message">Are you sure you want to leave? Your current game progress will be lost.</p>
+                <div class="modal-buttons">
+                    <button class="modal-btn modal-btn-yes" id="modal-yes">Yes</button>
+                    <button class="modal-btn modal-btn-no" id="modal-no">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
